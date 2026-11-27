@@ -1,0 +1,56 @@
+name: GeoProof Pro Android
+
+on:
+  push:
+    paths:
+      - 'geoproof-pro/**'
+      - '.github/workflows/geoproof-android.yml'
+  pull_request:
+    paths:
+      - 'geoproof-pro/**'
+      - '.github/workflows/geoproof-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geoproof-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: geoproof-pro
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Unit, Robolectric and UI tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+      - name: Lint
+        run: ./gradlew --no-daemon lintDebug
+      - name: Build installable preview APKs (R8, debug-signed)
+        run: ./gradlew --no-daemon assemblePreview
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: geoproof-pro-preview-apks
+          path: geoproof-pro/app/build/outputs/apk/preview/*.apk
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geoproof-pro-reports
+          path: |
+            geoproof-pro/app/build/reports/
+            geoproof-pro/app/build/test-results/
+            geoproof-pro/app/build/screenshots/

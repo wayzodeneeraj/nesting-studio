@@ -1,0 +1,9 @@
+<resources>
+    <color name="gp_navy">#0B2545</color>
+    <color name="gp_navy_light">#13315C</color>
+    <color name="gp_teal">#2EC4B6</color>
+    <color name="gp_charcoal">#1F2933</color>
+    <color name="gp_background">#F6F8FB</color>
+    <color name="gp_background_dark">#0E1116</color>
+    <color name="ic_launcher_background">#0B2545</color>
+</resources>
