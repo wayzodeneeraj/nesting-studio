@@ -4,12 +4,12 @@ Honest list of gaps as of version 1.0.0.
 
 ## Verification
 
-* **Not yet run on any phone or emulator.** The build environment had no hardware virtualisation
-  and no device. Camera, sensors, GPS, OCR and system UI integrations are implemented against the
-  documented Android/CameraX/ML Kit APIs but are unverified. Expect device-specific issues on first
-  run; see the device test plan in [TEST_REPORT.md](TEST_REPORT.md).
-* The R8-minified builds (*preview*, *release*) compile and package, but were not executed; keep
-  rules in `app/proguard-rules.pro` in mind if a minified build crashes where debug does not.
+* **Only a basic smoke test on one phone so far.** The owner confirmed home, Normal and GPS camera,
+  scanner → PDF and frames working on their phone (preview build). OCR (including Hindi/Marathi),
+  PDF tools, batch, backup/restore, projects, landscape use, other devices and Android versions are
+  still unverified; see the device test plan in [TEST_REPORT.md](TEST_REPORT.md).
+* The R8-minified *preview* build ran correctly in that smoke test; the signed *release* build has
+  not been produced (no signing key).
 
 ## Camera
 

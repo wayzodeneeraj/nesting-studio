@@ -11,7 +11,8 @@
 | **Total automated tests** | **101** | **101 passed, 0 failed, 0 skipped** |
 | Android lint (`lintDebug`) | — | 0 errors, 66 warnings (dependency-update notices, KTX style hints, library code) |
 | Emulator tests | 0 | ⛔ not possible: no hardware virtualisation (KVM) on the build machine |
-| Physical device tests | 0 | ⛔ no device attached |
+| Physical device tests (manual, by the app owner) | 5 checks | ✅ all reported working — see below |
+| CI build on GitHub Actions (tests + lint + preview APKs) | run #1 | ✅ success |
 
 Robolectric runs Android 15 (API 35) framework code inside the JVM with `GraphicsMode.NATIVE`,
 so `Bitmap`, `Canvas`, `Matrix`, `ExifInterface`, `Room`/SQLite, `LocationManager` (shadowed) and
@@ -84,6 +85,23 @@ ML Kit models, or real `MediaStore`/photo-picker behaviour; those parts are list
    permission annotation; allocatable-space check.
 7. Camera mode switches no longer silently overwrite the *default camera mode* setting; live stamp
    preview uses the configured reference prefix.
+
+## Physical device smoke test (manual)
+
+Performed by the app owner on their own Android phone with
+`GeoProofPro-1.0.0-preview-arm64.apk` (R8-optimised preview build), 2026-11-29. Device model and
+Android version were not recorded. Results as reported by the owner:
+
+| # | Check | Result |
+|---|---|---|
+| 1 | App installs and the home screen opens | ✅ working |
+| 2 | Camera – Normal mode capture, photo opens from the thumbnail | ✅ working |
+| 3 | Camera – GPS mode: fix acquired, stamp with coordinates on the photo | ✅ working |
+| 4 | Scanner – live outline, capture, edit steps, PDF export | ✅ working |
+| 5 | Frames – apply a frame to a device photo and save | ✅ working |
+
+This also confirms that the R8-minified build runs. Everything not listed above is still
+unverified on a device.
 
 ## Not yet tested — recommended device test plan
 

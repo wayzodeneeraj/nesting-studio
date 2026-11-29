@@ -10,8 +10,11 @@ Status legend (as requested):
 * **❌ Not implemented**
 * **⛔ Blocked by environment limitations** – could not be done or verified in this environment.
 
-**No emulator or physical-device testing was possible** (the build machine has no KVM and no device
-attached). Therefore *nothing* below has been tried on a real phone yet; "tested" means automated tests.
+No emulator was available. **Physical-device smoke test (manual, by the owner, 2026-11-29):** app
+start / home, Normal camera capture, GPS camera with stamp, scanner capture → PDF export, and
+applying a frame were all reported working on the owner's phone (see TEST_REPORT.md). Rows below
+marked 🟡 that are not part of that smoke test remain unverified on a device; "tested" in this
+table means automated tests.
 
 ## Platform & home
 
